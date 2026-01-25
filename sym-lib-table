@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "CR-SJ2035")(type "KiCad")(uri "${KIPRJMOD}/CR-SJ2035.kicad_sym")(options "")(descr ""))
+  (lib (name "USBC_Pintout")(type "KiCad")(uri "${KIPRJMOD}/USBC_Pintout.kicad_sym")(options "")(descr ""))
+)

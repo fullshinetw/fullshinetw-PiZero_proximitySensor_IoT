@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CR-SJ2035_Board")(type "KiCad")(uri "${KIPRJMOD}/CR-SJ2035_Board.pretty")(options "")(descr ""))
+  (lib (name "USBC_Pintout")(type "KiCad")(uri "${KIPRJMOD}/USBC_Pintout.pretty")(options "")(descr ""))
+)
