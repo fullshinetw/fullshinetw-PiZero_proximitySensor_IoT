@@ -3,9 +3,9 @@
 
 """oledinfo.py: Show system information on the SH1106 OLED display"""
 
-__author__     = "Frank Bernhardt"
-__copyright__  = "Copyright 2024, My Raspberry Pi NAS Project"
-__version__    = "1.0.2"
+__author__     = "Frank Bernhardt", "Phillips Hsieh"
+__copyright__  = "Copyright 2026, My Raspberry Pi IoT Project"
+__version__    = "1.0.3"
 
 from luma.core.interface.serial import i2c
 from luma.core.render import canvas
@@ -73,7 +73,7 @@ def show_sysinfo(ttl):
             draw.text((x1, y1), "Hostname: " + hostname, font=font, fill="white")
 
             # Get IP address (if any)
-            cmd = "hostname -I | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}' | head -n 1"
+            cmd = "hostname -I | grep -Eo '[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}|([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}' | head -n 1"
             try:
                 ipaddr = subprocess.check_output(cmd, shell = True, encoding='utf-8')
             except:
@@ -209,7 +209,7 @@ def show_diskinfo(ttl):
     # Get a list of filesystems from openmediavault config
     omv_disks = ""
     if os.path.isfile("/etc/openmediavault/config.xml"):
-        cmd = "sudo grep '<dir>/srv/' /etc/openmediavault/config.xml | sed -e 's/.*>\(.*\)<.*/\\1/'"
+        cmd = "sudo grep '<dir>/srv/' /etc/openmediavault/config.xml | sed -e 's/.*>(.*)<.*/1/'"
         omv_disks = subprocess.check_output(cmd, shell=True, encoding='utf-8')
         omv_disks = omv_disks.strip()
 
